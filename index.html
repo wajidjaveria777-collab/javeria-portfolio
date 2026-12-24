@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javeria Wajid | Graphic Designer & Social Media Manager</title>
+  <meta name="description" content="Premium Graphic Design & Social Media Management Services by Javeria Wajid.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #192d56;
+      --navy-dark: #0e1b36;
+      --white: #ffffff;
+      --cream: #f8f7f4;
+      --gold: #d4af37;
+      --gold-light: #e9cf7a;
+      --text-dark: #1a1a1a;
+      --text-muted: #6b7280;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+      50% { box-shadow: 0 0 0 16px rgba(212, 175, 55, 0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HEADER */
+    .header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      background: rgba(25, 45, 86, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      animation: pulseGold 2.5s infinite;
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--navy);
+      transform: translateY(-3px);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #243f72 100%);
+      color: var(--white);
+      padding: 180px 0 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.18), transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-grid {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1.1;
+      margin-bottom: 22px;
+      animation: fadeInUp 1s ease both;
+    }
+    .hero h1 span { color: var(--gold); font-style: italic; }
+
+    .hero p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.1rem;
+      max-width: 520px;
+      margin-bottom: 36px;
+      animation: fadeInUp 1.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      animation: fadeInUp 1.4s ease both;
+    }
+
+    .hero-visual {
+      display: grid;
+      place-items: center;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .avatar-frame {
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 4px;
+      background: var(--navy-dark);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.5), 0 25px 60px rgba(0,0,0,0.35);
+      overflow: hidden;
+      transition: var(--transition);
+      display: grid;
+      place-items: center;
+    }
+    .avatar-frame:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 55px rgba(212, 175, 55, 0.7);
+    }
+    .avatar-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      transform: scale(1.15);
+    }
+
+    /* SECTIONS */
+    .section { padding: 110px 0; }
+
+    .container {
+      width: min(1200px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      color: var(--navy);
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: linear-gradient(145deg, var(--white), #f2efe8);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: 0 12px 35px rgba(25, 45, 86, 0.06);
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: var(--gold);
+      box-shadow: 0 25px 60px rgba(212, 175, 55, 0.25);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-number {
+      position: absolute;
+      top: 18px; right: 24px;
+      font-family: var(--font-heading);
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: rgba(212, 175, 55, 0.12);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+
+    .service-card:hover .service-number {
+      color: rgba(212, 175, 55, 0.28);
+    }
+
+    .service-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(25, 45, 86, 0.25);
+      transition: transform 0.4s ease;
+    }
+
+    .service-icon svg {
+      width: 30px; height: 30px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .service-card:hover .service-icon {
+      transform: rotate(-6deg) scale(1.1);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* PORTFOLIO */
+    .portfolio-section { background: var(--white); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .portfolio-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(25, 45, 86, 0.08);
+      transition: var(--transition);
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 55px rgba(25, 45, 86, 0.16);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: contain;
+      transition: transform 0.5s ease;
+      background: var(--cream);
+      padding: 10px;
+    }
+
+    .portfolio-item:hover img { transform: scale(1.03); }
+
+    .portfolio-info {
+      padding: 24px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .portfolio-info h3 {
+      font-family: var(--font-heading);
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-info p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--cream); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 34px;
+      border-left: 4px solid var(--gold);
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(25, 45, 86, 0.08);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      color: #444;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .client-name {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .client-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* SOCIAL */
+    .social-section {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: var(--white);
+      text-align: center;
+      padding: 100px 0;
+    }
+
+    .social-section h2 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .social-section p {
+      color: rgba(255,255,255,0.8);
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      padding: 14px 28px;
+      border-radius: 50px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--navy-dark);
+      transform: translateY(-4px);
+    }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .contact-section p {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: #0b1426;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 30px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .nav-links { display: none; }
+      .avatar-frame { width: 250px; height: 250px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="nav">
+      <a href="#home" class="brand">JAVERIA <span>WAJID</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#social">Social</a></li>
+        <!-- NAV CONTACT -> WHATSAPP -->
+        <li><a href="https://wa.me/923001039924" target="_blank" class="btn btn-gold" style="padding:10px 22px;">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Graphic Designer & Social Media Manager</span>
+        <h1>Designing Brands That <span>Turn Visitors</span> Into Clients.</h1>
+        <p>
+          I’m Javeria Wajid. I help businesses stand out with premium visual identities, strategic social media designs, and scroll-stopping content.
+        </p>
+        <div class="hero-actions">
+          <!-- HERO CTA -> WHATSAPP -->
+          <a href="https://wa.me/923001039924?text=Hi%20Javeria,%20I%20want%20to%20discuss%20a%20project" target="_blank" class="btn btn-gold">Let’s Work Together ↗</a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+          <a href="javeria graphic designer smm or ve cv.pdf.pdf" download class="btn btn-outline">Download CV ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="avatar-frame">
+          <img src="uzaifa.png.png" alt="JW Monogram Logo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">What I Do</span>
+        <h2>Premium Services for Your Brand</h2>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-number">01</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.17-.6-1.6-.36-.42-.6-.97-.6-1.6 0-1.38 1.12-2.5 2.5-2.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/>
+              <circle cx="6.5" cy="11.5" r="1.5"/>
+              <circle cx="9.5" cy="7.5" r="1.5"/>
+              <circle cx="14.5" cy="7.5" r="1.5"/>
+              <circle cx="17.5" cy="11.5" r="1.5"/>
+            </svg>
+          </div>
+          <h3>Brand Identity</h3>
+          <p>Logos, color palettes, typography, and brand guidelines that make your business unforgettable.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-number">02</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h3>Social Media Design</h3>
+          <p>High-converting posts, carousels, and ad creatives tailored for Instagram, Facebook, and LinkedIn.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-number">03</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+              <line x1="7" y1="2" x2="7" y2="22"/>
+              <line x1="17" y1="2" x2="17" y2="22"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <line x1="2" y1="7" x2="7" y2="7"/>
+              <line x1="2" y1="17" x2="7" y2="17"/>
+              <line x1="17" y1="17" x2="22" y2="17"/>
+              <line x1="17" y1="7" x2="22" y2="7"/>
+            </svg>
+          </div>
+          <h3>Video Editing</h3>
+          <p>Reels, promos, and short-form videos with dynamic pacing, captions, and cinematic polish.</p>
+        </div>
+
+        <div class="service-card reveal">
+          <span class="service-number">04</span>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+          </div>
+          <h3>Social Media Management</h3>
+          <p>Complete strategy, content planning, scheduling, and growth management for your brand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section portfolio-section" id="portfolio">
+    <div class="container">
+
+      <!-- 1. BRAND LOGOS -->
+      <div class="section-title reveal">
+        <span class="eyebrow">My Recent Work</span>
+        <h2>Brand Logos</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal">
+          <img src="logo1.png.png" alt="Brand Logo 1">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Minimalist Identity</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="logo2.jpg.jpg" alt="Brand Logo 2">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Premium Mark</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="logo3.png.png" alt="Brand Logo 3">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Modern Identity</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="logo4.jpg.jpg" alt="Brand Logo 4">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Creative Concept</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="logo5.png.png" alt="Brand Logo 5">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Elegant Design</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="logo6.png.png" alt="Brand Logo 6">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Luxury Branding</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="logo7.png.png" alt="Brand Logo 7">
+          <div class="portfolio-info"><h3>Brand Logo</h3><p>Visual Identity</p></div>
+        </div>
+      </div>
+
+      <!-- 2. SOCIAL MEDIA DESIGNS -->
+      <div class="section-title reveal" style="margin-top: 90px;">
+        <span class="eyebrow">Design Portfolio</span>
+        <h2>Social Media Designs</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal">
+          <img src="post1.png" alt="Social Media Design 1">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Creative Campaign</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post2.png" alt="Social Media Design 2">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Promotional Design</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post3.png" alt="Social Media Design 3">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Brand Awareness</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post4.png" alt="Social Media Design 4">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Product Showcase</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post5.png" alt="Social Media Design 5">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Event Promotion</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post6.jpg" alt="Social Media Design 6">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Ad Creative</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post7.png" alt="Social Media Design 7">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Instagram Post</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post8.png" alt="Social Media Design 8">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Campaign Visual</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="post10.jpg" alt="Social Media Design 10">
+          <div class="portfolio-info"><h3>Social Media Design</h3><p>Digital Creative</p></div>
+        </div>
+      </div>
+
+      <!-- 3. BRANDING -->
+      <div class="section-title reveal" style="margin-top: 90px;">
+        <span class="eyebrow">Identity & Branding</span>
+        <h2>Branding</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal">
+          <img src="brand1.png" alt="Branding 1">
+          <div class="portfolio-info"><h3>Branding</h3><p>Brand Identity</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="brand3.png" alt="Branding 3">
+          <div class="portfolio-info"><h3>Branding</h3><p>LinkedIn Banner</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="brand4.png" alt="Branding 4">
+          <div class="portfolio-info"><h3>Branding</h3><p>Brand Post</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="brand5.png" alt="Branding 5">
+          <div class="portfolio-info"><h3>Branding</h3><p>Social Branding</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="brand6.png" alt="Branding 6">
+          <div class="portfolio-info"><h3>Branding</h3><p>Brand Collateral</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="brand7.png" alt="Branding 7">
+          <div class="portfolio-info"><h3>Branding</h3><p>Visual Identity</p></div>
+        </div>
+      </div>
+
+      <!-- 4. PRINT & EDITORIAL -->
+      <div class="section-title reveal" style="margin-top: 90px;">
+        <span class="eyebrow">Print & Editorial</span>
+        <h2>Print & Editorial Design</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal">
+          <img src="edit.jpg" alt="Print & Editorial Design 1">
+          <div class="portfolio-info"><h3>Editorial Design</h3><p>Print Layout</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="edit1.jpg" alt="Print & Editorial Design 2">
+          <div class="portfolio-info"><h3>Editorial Design</h3><p>Magazine Layout</p></div>
+        </div>
+        <div class="portfolio-item reveal">
+          <img src="edit3.jpg" alt="Print & Editorial Design 3">
+          <div class="portfolio-info"><h3>Editorial Design</h3><p>Print Campaign</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-title reveal">
+        <span class="eyebrow">What Clients Say</span>
+        <h2>Real Results, Real Feedback</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Amazing work! Created exactly the logo I had in my head and I loved the combo. The logo looks premium. Will definitely hire again for future projects. Thank you!”</p>
+          <div class="client-name">— Syma</div>
+          <div class="client-title">Owner, Syma Clothing Brand (Dubai)</div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Javeria did an amazing job on my 11 posts and logo design. She understood my vision perfectly and delivered exactly what I wanted. Very professional and creative. Highly recommended!”</p>
+          <div class="client-name">— Maher Nabeel</div>
+          <div class="client-title">Founder, iPhone Repairing Institute & Lab</div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>“Working with Javeria was a great experience. She designed my brand visuals and social media posts exactly according to my requirements. Creative, responsive, and very professional. Highly recommended!”</p>
+          <div class="client-name">— Hussain Ali</div>
+          <div class="client-title">Owner, Digital Agency (Pakistan)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="social-section" id="social">
+    <div class="container reveal">
+      <span class="eyebrow" style="color:var(--gold);">Stay Connected</span>
+      <h2>Follow My Journey</h2>
+      <p>See my latest designs, behind-the-scenes, and creative tips on social media.</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/javeria_graphics/" target="_blank" class="social-link">Instagram ↗</a>
+        <a href="https://www.facebook.com/profile.php?id=61597401500591" target="_blank" class="social-link">Facebook ↗</a>
+        <a href="https://www.linkedin.com/in/javeria-wajid/" target="_blank" class="social-link">LinkedIn ↗</a>
+        <a href="https://www.behance.net/javeriawajidali" target="_blank" class="social-link">Behance ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container reveal">
+      <span class="eyebrow">Let’s Create Something Great</span>
+      <h2>Have a Project in Mind?</h2>
+      <p>Whether you need a brand makeover or a high-impact campaign, I’d love to hear about it.</p>
+      <div class="contact-actions">
+        <!-- WHATSAPP BUTTON -->
+        <a href="https://wa.me/923001039924?text=Hi%20Javeria,%20I%20have%20a%20project%20in%20mind" target="_blank" class="btn btn-gold">Chat on WhatsApp</a>
+        <!-- EMAIL BUT
